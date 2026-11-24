@@ -1657,7 +1657,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 997565610}
         m_TargetAssemblyTypeName: RoomMenuController, Assembly-CSharp
-        m_MethodName: OnOpenJoinCodeClicked
+        m_MethodName: OnQuickJoinClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
