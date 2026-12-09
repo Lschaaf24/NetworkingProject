@@ -5209,6 +5209,10 @@ MonoBehaviour:
   nameInput: {fileID: 1090248418}
   addressInput: {fileID: 2027931524}
   connectStatus: {fileID: 458823673}
+  serverAddress: 34.69.157.158
+  hostButton: {fileID: 794230245}
+  addressGroup: {fileID: 2027931522}
+  autoConnect: 1
   welcomeLabel: {fileID: 708592498}
   roomListContent: {fileID: 1789892430}
   emptyListLabel: {fileID: 29205032}
@@ -8682,6 +8686,53 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!1 &1729301507
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1729301509}
+  - component: {fileID: 1729301508}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1729301508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729301507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06354ed7317eaa64d947faf1e41e2f23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ServerBootstrap
+  disableOnServer:
+  - {fileID: 1104310293}
+  serverFrameRate: 30
+--- !u!4 &1729301509
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1729301507}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 526.5, y: 271.60727, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1740948182
 GameObject:
   m_ObjectHideFlags: 0
@@ -11329,3 +11380,4 @@ SceneRoots:
   - {fileID: 997565611}
   - {fileID: 1595516967}
   - {fileID: 1286176748}
+  - {fileID: 1729301509}

@@ -17,6 +17,12 @@ public class RoomMenuController : MonoBehaviour
     [SerializeField] private TMP_InputField addressInput;
     [SerializeField] private TMP_Text connectStatus;
 
+    [Header("Online Server")]
+    [SerializeField]private string serverAddress = "";
+    [SerializeField] private GameObject hostButton;
+    [SerializeField] private GameObject addressGroup;
+    [SerializeField]private bool autoConnect = true;
+
     [Header("Main menu")]
     [SerializeField] private TMP_Text welcomeLabel;
 
@@ -45,6 +51,7 @@ public class RoomMenuController : MonoBehaviour
 
     string PlayerName => nameInput.text;
 
+    static bool DevMode => Application.isEditor || Debug.isDebugBuild;
 
     void Awake()
     {
@@ -53,6 +60,9 @@ public class RoomMenuController : MonoBehaviour
         nameInput.characterLimit = 16;
         nameInput.text = PlayerPrefs.GetString("playerName", "Player" + Random.Range(100, 999));
         if (string.IsNullOrWhiteSpace(addressInput.text)) addressInput.text = "localhost";
+
+        if (hostButton != null) hostButton.SetActive(DevMode);
+        if(addressGroup != null) addressGroup.SetActive(DevMode || string.IsNullOrWhiteSpace(serverAddress));
 
         codeInput.characterLimit = 5;
         codeInput.onValidateInput = (text, index, ch) => char.ToUpper(ch);   // force capitals while typing
@@ -75,7 +85,14 @@ public class RoomMenuController : MonoBehaviour
         RoomClient.RoomStateChanged -= OnRoomState;
     }
 
-    void Start() => Show(NetworkClient.isConnected ? ScreenId.Main : ScreenId.Connect);
+    void Start()
+    {
+        if(NetworkClient.isConnected) {Show(ScreenId.Main); return; }
+
+        Show(ScreenId.Connect);
+
+        if(autoConnect && !DevMode && !string.IsNullOrWhiteSpace(serverAddress)) OnJoinServerClicked();
+    }
 
     void Update()
     {
