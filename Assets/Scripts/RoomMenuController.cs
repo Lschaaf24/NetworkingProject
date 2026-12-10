@@ -59,7 +59,8 @@ public class RoomMenuController : MonoBehaviour
 
         nameInput.characterLimit = 16;
         nameInput.text = PlayerPrefs.GetString("playerName", "Player" + Random.Range(100, 999));
-        if (string.IsNullOrWhiteSpace(addressInput.text)) addressInput.text = "localhost";
+        if (!string.IsNullOrWhiteSpace(serverAddress)) addressInput.text = serverAddress.Trim();
+        else if (string.IsNullOrWhiteSpace(addressInput.text)) addressInput.text = "localhost";
 
         if (hostButton != null) hostButton.SetActive(DevMode);
         if(addressGroup != null) addressGroup.SetActive(DevMode || string.IsNullOrWhiteSpace(serverAddress));
@@ -116,7 +117,13 @@ public class RoomMenuController : MonoBehaviour
     {
         SaveName();
         connectStatus.text = "Connecting...";
+
+        // If an auto-connect attempt is still pending, StartClient() is ignored, so stop it first.
+        if (NetworkClient.active && !NetworkServer.active)
+            NetworkManager.singleton.StopClient();
+
         NetworkManager.singleton.networkAddress = addressInput.text.Trim();
+        Debug.Log($"[Client] Connecting to '{NetworkManager.singleton.networkAddress}'...");
         NetworkManager.singleton.StartClient();
     }
 
@@ -158,7 +165,8 @@ public class RoomMenuController : MonoBehaviour
 
     void OnDisconnected()
     {
-        connectStatus.text = "Disconnected from server.";
+        connectStatus.text = "Could not connect / disconnected. Check the server address and try again.";
+        if (addressGroup != null) addressGroup.SetActive(true);   // fallback so a player can type another address
         Show(ScreenId.Connect);
     }
 

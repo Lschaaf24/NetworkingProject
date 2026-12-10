@@ -5212,7 +5212,7 @@ MonoBehaviour:
   serverAddress: 34.69.157.158
   hostButton: {fileID: 794230245}
   addressGroup: {fileID: 2027931522}
-  autoConnect: 1
+  autoConnect: 0
   welcomeLabel: {fileID: 708592498}
   roomListContent: {fileID: 1789892430}
   emptyListLabel: {fileID: 29205032}
@@ -10359,7 +10359,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 997565610}
         m_TargetAssemblyTypeName: RoomMenuController, Assembly-CSharp
-        m_MethodName: OnJoinServerClicked
+        m_MethodName: OnJoinCodeConfirmClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
